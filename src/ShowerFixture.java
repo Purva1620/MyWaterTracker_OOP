@@ -1,6 +1,5 @@
-
- // Subclass of WaterFixture representing a household shower.
- // Calculates water usage (litres) using flow rate (L/min) * duration (minutes).
+// Purva
+// Calculates water usage in Litres(L) using flow rate (L/min) * duration (minutes)
  
 public class ShowerFixture extends WaterFixture {
     private double flowRatePerMinute;
@@ -10,7 +9,9 @@ public class ShowerFixture extends WaterFixture {
      // Constructs a ShowerFixture with attributes.
      
     public ShowerFixture(String fixtureName, String location, double flowRatePerMinute, double minutesUsed) {
-        super(fixtureName, location);
+
+        super(fixtureName, location); // same as waterFixture(Parent class)
+
         setFlowRatePerMinute(flowRatePerMinute);
         setMinutesUsed(minutesUsed);
     }
@@ -19,12 +20,11 @@ public class ShowerFixture extends WaterFixture {
         return flowRatePerMinute;
     }
 
-    
-     // Sets flow rate in litres per minute; must be greater than zero.
+    // Setting flow rate in litres per minute and it must be greater than zero.
      
     public void setFlowRatePerMinute(double flowRatePerMinute) {
         if (flowRatePerMinute <= 0) {
-            throw new IllegalArgumentException("Flow rate must be greater than zero.");
+            System.out.println("Flow rate must be greater than zero.");
         }
         this.flowRatePerMinute = flowRatePerMinute;
     }
@@ -33,26 +33,23 @@ public class ShowerFixture extends WaterFixture {
         return minutesUsed;
     }
 
-    
-     // Sets shower duration in minutes; cannot be negative.
-     
+    // Sets shower duration in minutes; cannot be negative.
+      
     public void setMinutesUsed(double minutesUsed) {
         if (minutesUsed < 0) {
-            throw new IllegalArgumentException("Usage duration cannot be negative.");
+            System.out.println("Usage duration cannot be negative.");
         }
         this.minutesUsed = minutesUsed;
     }
 
-    
-     // Overrides WaterFixture.calculateWaterUsage() to compute shower usage in litres.
+    // Overrides WaterFixture.calculateWaterUsage() to calculate shower usage in litres.
      
     @Override
     public double calculateWaterUsage() {
         return flowRatePerMinute * minutesUsed;
     }
 
-    
-     // Estimates monthly water savings (30 days) by trimming daily shower minutes.
+    // Estimating monthly water savings (30 days) by trimming daily shower minutes.
      
     public double estimateMonthlySavingsLitres(double savedMinutesPerDay) {
         if (savedMinutesPerDay <= 0) {

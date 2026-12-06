@@ -1,4 +1,6 @@
-// Base class representing a general household water fixture (SDG 6).
+//Purva
+
+// Base(Super) class representing a general household water fixture (SDG 6).
 
 public class WaterFixture {
     private String fixtureName;
@@ -15,14 +17,12 @@ public class WaterFixture {
     public String getFixtureName() {
         return fixtureName;
     }
-   
-
     
-     // Sets the fixture name; rejects null or blank values.
+    // Sets the fixture name; rejects null or blank values.
      
     public void setFixtureName(String fixtureName) {
         if (fixtureName == null || fixtureName.trim().isEmpty()) {
-            throw new IllegalArgumentException("Fixture name cannot be empty.");
+            System.out.println("Fixture name cannot be empty.");
         }
         this.fixtureName = fixtureName.trim();
     }
@@ -31,8 +31,7 @@ public class WaterFixture {
         return location;
     }
 
-    
-     // Sets the location in the house; defaults to "Unspecified" if blank.
+    // Sets the location in the house; defaults to "Unspecified" if blank.
      
     public void setLocation(String location) {
         if (location == null || location.trim().isEmpty()) {
@@ -55,7 +54,7 @@ public class WaterFixture {
      
     public boolean isHighConsumption(double thresholdLitres) {
         if (thresholdLitres < 0) {
-            throw new IllegalArgumentException("Threshold cannot be negative.");
+            System.out.println("Threshold cannot be negative.");
         }
         return calculateWaterUsage() > thresholdLitres;
     }
